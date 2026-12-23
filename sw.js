@@ -1,7 +1,7 @@
 // Keeps a copy of the story on the device, so it opens without internet.
 // Try the internet first, so visitors always get the newest version.
-const STORE = "croc-1";
-const FILES = ["./", "index.html", "css/story.css", "js/prefs.js", "js/story.js", "manifest.webmanifest",
+const STORE = "croc-2";
+const FILES = ["./", "index.html", "css/story.css", "js/prefs.js", "js/story.js", "js/pairs.js", "js/pictures.js", "manifest.webmanifest",
   ...["valley", "hello", "laugh", "rain", "dream", "beach", "river",
       "friend-panda", "friend-croc", "friend-kitten", "friend-elephant", "friend-tiger", "friend-rhino"]
     .map(name => `story-images/${name}.webp`)];

@@ -7,8 +7,8 @@
 <meta name="description" content="A short picture story about a crocodile, a panda and the friends who sat down beside them.">
 <meta property="og:title" content="Nobody sat with Croc">
 <meta property="og:description" content="A picture story you can read, listen to and play with.">
-<meta property="og:image" content="https://ciphercoree.github.io/Animal-Story/story-images/preview.jpg">
-<meta property="og:url" content="https://ciphercoree.github.io/Animal-Story/">
+<meta property="og:image" content="https://nobody-sat-with-croc.vercel.app/story-images/preview.jpg">
+<meta property="og:url" content="https://nobody-sat-with-croc.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#bfe3f8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -29,8 +29,9 @@
     <nav aria-label="Page sections">
       <a href="#story">Story</a>
       <a href="#friends">Friends</a>
-      <a href="#game">Game</a>
+      <a href="#game">Games</a>
       <a href="#quiz">Quiz</a>
+      <a href="#postcard">Postcard</a>
     </nav>
     <button class="btn quiet" id="openPrefs" type="button">Preferences</button>
   </div>
@@ -130,6 +131,18 @@
     </div>
   </section>
 
+  <section class="band pairs" id="pairs" aria-labelledby="pairsHead">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="pairsHead">Find the pairs</h2>
+        <p>Every friend is hiding here twice. Turn over two cards at a time and try to match them.</p>
+      </div>
+      <p id="pairsSay" role="status"></p>
+      <div class="cards" id="cards"></div>
+      <button class="btn" id="shuffle" type="button">Shuffle the cards</button>
+    </div>
+  </section>
+
   <section class="band quiz" id="quiz" aria-labelledby="quizHead">
     <div class="wrap">
       <div class="head">
@@ -143,6 +156,35 @@
     </div>
   </section>
 
+  <section class="band postcard" id="postcard" aria-labelledby="postcardHead">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="postcardHead">Send a postcard</h2>
+        <p>Choose a place and who is in the picture, then write a message. Save it, or send it to somebody nobody sits with.</p>
+      </div>
+      <div class="maker">
+        <canvas id="card" width="1200" height="800" role="img"></canvas>
+        <form class="prefs" id="cardForm">
+          <fieldset><legend>Place</legend>
+            <div class="choice">
+              <label><input type="radio" name="place" value="valley" checked>Valley</label>
+              <label><input type="radio" name="place" value="rain">Rain</label>
+              <label><input type="radio" name="place" value="beach">Beach</label>
+            </div>
+          </fieldset>
+          <fieldset><legend>Who is in it?</legend><div class="choice" id="cardFriends"></div></fieldset>
+          <label for="message">Message
+            <input type="text" id="message" name="message" maxlength="60" autocomplete="off" value="Come and sit with us!">
+          </label>
+          <div class="actions">
+            <button class="btn" type="submit">Save postcard</button>
+            <button class="btn quiet" id="sendCard" type="button" hidden>Share postcard</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="stickers" aria-labelledby="stickerHead">
     <div class="wrap">
       <div class="head">
@@ -150,6 +192,7 @@
         <p id="stickerCount"></p>
       </div>
       <ul class="stickers" id="stickerList"></ul>
+      <button class="btn" id="certificate" type="button" hidden>Save my certificate</button>
     </div>
   </section>
 
@@ -240,5 +283,7 @@
 </dialog>
 
 <script src="js/story.js"></script>
+<script src="js/pairs.js"></script>
+<script src="js/pictures.js"></script>
 </body>
 </html>

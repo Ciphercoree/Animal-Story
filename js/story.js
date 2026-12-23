@@ -90,13 +90,16 @@ const STICKERS = {
   friend: { name: "Good company", how: "Choose a friend", pic: "panda" },
   story:  { name: "Bookworm",     how: "Read the book to the end", pic: "croc" },
   pip:    { name: "Pip finder",   how: "Find the pip in the apple game", pic: "kitten" },
-  quiz:   { name: "Good memory",  how: "Finish the quiz", pic: "elephant" }
+  quiz:   { name: "Good memory",  how: "Finish the quiz", pic: "elephant" },
+  pairs:  { name: "Sharp eyes",   how: "Find all the pairs", pic: "tiger" },
+  card:   { name: "Letter writer", how: "Save or share a postcard", pic: "rhino" }
 };
 let stickers = [];
 try { stickers = (JSON.parse(localStorage.getItem("croc-stickers")) ?? []).filter(id => STICKERS[id]); } catch { /* start with none */ }
 
 function showStickers() {
   const total = Object.keys(STICKERS).length;
+  $("certificate").hidden = stickers.length < total;
   $("stickerCount").textContent = stickers.length === total
     ? "You have every sticker. Croc is very proud of you."
     : `You have ${stickers.length} of ${total}.`;
@@ -142,7 +145,14 @@ function showPage(turn = 0) {
   heading.tabIndex = -1;
   text.append(heading, ...words.map(w => {
     const p = document.createElement("p");
-    p.textContent = w.textContent;
+    // Each word gets its own span, so it can light up and be tapped
+    p.append(...w.textContent.split(/(\s+)/).map(bit => {
+      if (!bit.trim()) return bit;
+      const word = document.createElement("span");
+      word.className = "word";
+      word.textContent = bit;
+      return word;
+    }));
     p.className = w.className;
     return p;
   }));
@@ -157,6 +167,12 @@ function showPage(turn = 0) {
   $("bookNext").textContent = page === pages.length - 1 ? "Finish" : "Next page";
   try { localStorage.setItem("croc-page", page); } catch { /* starts at page 1 next time */ }
   heading.focus({ preventScroll: true });          // screen readers read the new page title
+  if (voice && page === 0) {
+    const tip = document.createElement("p");
+    tip.className = "note tip";
+    tip.textContent = "Tip: tap any word to hear it.";
+    text.append(tip);
+  }
   if (page === pages.length - 1) earn("story");
 }
 function openBook(listen) {
@@ -202,7 +218,7 @@ if (!voice) document.querySelectorAll("[data-book=listen], #bookListen").forEach
 
 function read() {
   const mine = ++session;
-  const parts = [...$("bookPage").querySelectorAll("h2, p")];
+  const parts = [...$("bookPage").querySelectorAll("h2, p:not(.tip)")];
   reading = true;
   $("bookListen").textContent = "Stop reading";
   voice.cancel();
@@ -218,7 +234,15 @@ function read() {
     const words = new SpeechSynthesisUtterance(parts[i].textContent);
     words.lang = "en";
     words.rate = Number(prefs.speed) || 1;
-    words.onend = () => next(i + 1);
+    // Some voices say which word they have reached. Others do not, and then only the sentence lights up.
+    const spans = [...parts[i].querySelectorAll(".word")];
+    const ends = spans.map((s, n) => spans.slice(0, n + 1).reduce((sum, x) => sum + x.textContent.length + 1, 0));
+    words.onboundary = e => {
+      if (mine !== session || e.name === "sentence") return;
+      const now = ends.findIndex(end => e.charIndex < end);
+      spans.forEach((s, n) => s.classList.toggle("now", n === now));
+    };
+    words.onend = () => { spans.forEach(s => s.classList.remove("now")); next(i + 1); };
     words.onerror = () => {
       if (mine !== session) return;
       stopReading();
@@ -233,10 +257,22 @@ function stopReading() {
   reading = false;
   voice?.cancel();
   $("bookListen").textContent = "Read to me";
-  document.querySelectorAll(".reading").forEach(p => p.classList.remove("reading"));
+  document.querySelectorAll(".reading, .now").forEach(p => p.classList.remove("reading", "now"));
 }
 $("bookListen").addEventListener("click", () => reading ? stopReading() : read());
 window.addEventListener("pagehide", stopReading);
+
+// Tap one word to hear it
+$("bookPage").addEventListener("click", e => {
+  if (!voice || !e.target.matches(".word")) return;
+  stopReading();
+  const word = new SpeechSynthesisUtterance(e.target.textContent.replace(/[^\p{L}\p{N}’'-]/gu, ""));
+  word.lang = "en";
+  word.rate = 0.8;
+  e.target.classList.add("now");
+  word.onend = word.onerror = () => e.target.classList.remove("now");
+  voice.speak(word);
+});
 
 // ----- Quiz: the first answer in each list is the right one, and they are shuffled -----
 const QUIZ = [

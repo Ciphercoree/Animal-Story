@@ -219,7 +219,7 @@ legend, .prefs > label { font-weight: 700; padding: 0; margin-bottom: .5rem; dis
 .answers button:disabled { cursor: default; text-decoration: line-through; }
 .answers .right { background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none !important; }
 #quizSay { min-height: 1.7em; margin-bottom: 1rem; }
-.stickers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.stickers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem 1.5rem; }
 .stickers img { width: min(10rem, 100%); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: .8rem; }
 .stickers li:not(.got) img { filter: grayscale(1) contrast(.5); opacity: .4; }
 .stickers .got img { box-shadow: 0 0 0 6px #fff, 0 3px 12px 5px rgb(0 0 0 / .3); rotate: -5deg; }
@@ -234,3 +234,33 @@ legend, .prefs > label { font-weight: 700; padding: 0; margin-bottom: .5rem; dis
   .book-top .btn, .book-bottom .btn { padding-inline: 1rem; }
 }
 @media print { .bar, .actions, .btn, #friends, #game, #quiz, #stickers, .skip, .fly, .toast { display: none !important; } .spread { break-inside: avoid; } .dream { color: #000; background: none; } }
+
+/* ---------- Words in the book ---------- */
+.word { cursor: pointer; border-radius: .3rem; }
+.word.now { background: var(--accent); color: var(--on-accent); }
+.reading .word.now { background: var(--on-accent); color: var(--accent); }
+.page .tip { font-size: 1rem; }
+
+/* ---------- Find the pairs ---------- */
+.pairs { background: var(--laugh); }
+#pairsSay { font-weight: 700; min-height: 1.7em; margin-bottom: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; max-width: 62rem; margin-bottom: 1.8rem; }
+.flip { aspect-ratio: 1; padding: 0; border: 0; border-radius: 1.2rem; overflow: hidden; background: var(--accent); color: var(--on-accent); font: 800 2.4rem/1 Grandstander, "Trebuchet MS", sans-serif; }
+.flip.down:hover { filter: brightness(1.12); }
+.flip img { width: 100%; height: 100%; object-fit: cover; }
+.flip.up, .flip.matched { box-shadow: 0 0 0 4px var(--ink); cursor: default; }
+.flip.matched { opacity: .55; }
+
+/* ---------- Postcard and certificate ---------- */
+.postcard { background: var(--meadow); }
+.maker { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.maker canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #fff; box-shadow: 0 6px 22px rgb(0 0 0 / .25); }
+.maker .prefs { margin: 0; }
+.maker .choice label:not(:has(:checked)) { background: var(--panel); }
+#certificate { margin-top: 2.4rem; }
+.bar nav { flex-wrap: wrap; }
+
+@media (max-width: 960px) { .stickers { grid-template-columns: repeat(3, minmax(0, 1fr)); } .maker { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; } .stickers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (forced-colors: active) { .flip { border: 2px solid ButtonText; } .word.now { outline: 2px solid Highlight; } }
+@media print { #pairs, #postcard { display: none !important; } }
