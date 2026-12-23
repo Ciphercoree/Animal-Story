@@ -1,0 +1,14 @@
+{
+  "name": "Nobody sat with Croc",
+  "short_name": "Croc",
+  "description": "A picture story you can read, listen to and play with.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#bfe3f8",
+  "theme_color": "#bfe3f8",
+  "icons": [
+    { "src": "story-images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "story-images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

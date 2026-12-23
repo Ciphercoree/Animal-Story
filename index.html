@@ -5,204 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nobody sat with Croc</title>
 <meta name="description" content="A short picture story about a crocodile, a panda and the friends who sat down beside them.">
+<meta property="og:title" content="Nobody sat with Croc">
+<meta property="og:description" content="A picture story you can read, listen to and play with.">
+<meta property="og:image" content="https://ciphercoree.github.io/Animal-Story/story-images/preview.jpg">
+<meta property="og:url" content="https://ciphercoree.github.io/Animal-Story/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#bfe3f8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="story-images/icon-192.png">
 <link rel="icon" href="story-images/friend-croc.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
-<style>
-  /* ---------- Colours: day first, then night ---------- */
-  :root {
-    color-scheme: light;
-    --page: #bfe3f8;
-    --ink: #10302b;
-    --panel: #ffffff;
-    --line: #6d8b86;
-    --meadow: #d3e8a6;
-    --accent: #b3262e;
-    --on-accent: #ffffff;
-    --laugh: #ffd35c;
-    --rain: #b9d8c8;
-    --dream: #33284f;
-    --beach: #f3d9a4;
-    --size: 1;
-  }
-  :root[data-friend="croc"]     { --accent: #3f641d; }
-  :root[data-friend="kitten"]   { --accent: #a8450a; }
-  :root[data-friend="elephant"] { --accent: #38587a; }
-  :root[data-friend="tiger"]    { --accent: #7d4a00; }
-  :root[data-friend="rhino"]    { --accent: #67457a; }
-
-  :root[data-theme="night"] {
-    color-scheme: dark;
-    --page: #10293d;
-    --ink: #eef4ec;
-    --panel: #1a3950;
-    --line: #83a3b5;
-    --meadow: #1d3a25;
-    --accent: #ff9d96;
-    --on-accent: #10202c;
-    --laugh: #5a2632;
-    --rain: #1b4038;
-    --dream: #211836;
-    --beach: #14505c;
-  }
-  :root[data-theme="night"][data-friend="croc"]     { --accent: #b5dc86; }
-  :root[data-theme="night"][data-friend="kitten"]   { --accent: #ffb27d; }
-  :root[data-theme="night"][data-friend="elephant"] { --accent: #a9cdf0; }
-  :root[data-theme="night"][data-friend="tiger"]    { --accent: #ffcf70; }
-  :root[data-theme="night"][data-friend="rhino"]    { --accent: #dcbcee; }
-
-  /* ---------- Base ---------- */
-  * { box-sizing: border-box; min-width: 0; }
-  html { font-size: calc(100% * var(--size)); scroll-padding-top: 5rem; scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--page); color: var(--ink);
-    font: 1.0625rem/1.65 Andika, "Trebuchet MS", sans-serif; overflow-x: clip;
-  }
-  h1, h2, h3, .logo { font-family: Grandstander, "Trebuchet MS", sans-serif; font-weight: 800; line-height: 1.08; text-wrap: balance; margin: 0; }
-  h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
-  p { margin: 0; max-width: 34em; text-wrap: pretty; }
-  img { display: block; max-width: 100%; }
-  button, input { font: inherit; color: inherit; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .wrap { width: min(1240px, 100% - clamp(2rem, 10vw, 8rem)); margin-inline: auto; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
-    padding: .55rem 1.4rem; border: 0; border-radius: 99px; background: var(--accent);
-    color: var(--on-accent); font-weight: 700; text-decoration: none;
-  }
-  .btn.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-  .btn:hover { filter: brightness(1.12); }
-
-  /* ---------- Top bar ---------- */
-  .bar { position: sticky; top: 0; z-index: 5; background: var(--page); }
-  .bar .wrap { display: flex; align-items: center; gap: .4rem 1.6rem; min-height: 4.25rem; }
-  .logo { font-size: 1.25rem; margin-right: auto; color: inherit; text-decoration: none; }
-  .bar nav { display: flex; gap: 1.5rem; }
-  .bar nav a { color: inherit; padding-block: .6rem; text-underline-offset: .3em; text-decoration-color: transparent; }
-  .bar nav a:hover { text-decoration-color: currentColor; }
-  .bar .btn { min-height: 44px; padding-block: .35rem; white-space: nowrap; }
-
-  /* ---------- Opening ---------- */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: min(44rem, 100vh - 4.25rem); }
-  .hero-text { align-self: center; padding: 2.5rem 3rem 3.5rem max(1rem, 5vw, (100vw - 1240px) / 2); display: grid; gap: 1.4rem; justify-items: start; }
-  .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.7rem); }
-  .hero-text p { font-size: 1.2rem; }
-  .hero-pic { position: relative; overflow: hidden; border-bottom-left-radius: 46% 58%; }
-  .hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-  .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
-
-  .fly { position: absolute; width: 58px; animation: drift 13s ease-in-out infinite alternate; }
-  .fly.two { width: 38px; left: 66%; top: 24%; animation-duration: 17s; animation-delay: -6s; }
-  .fly.one { left: 22%; top: 40%; }
-  .fly g { transform-origin: 50px 40px; animation: flap .45s ease-in-out infinite alternate; }
-  @keyframes drift { 35% { transform: translate(70px, -60px) rotate(14deg); } 70% { transform: translate(130px, 10px) rotate(-8deg); } to { transform: translate(40px, 60px) rotate(10deg); } }
-  @keyframes flap { to { transform: scaleX(.45); } }
-
-  /* ---------- Story spreads ---------- */
-  .spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--bg); align-items: stretch; }
-  .spread img { width: 100%; height: 100%; aspect-ratio: 1; max-height: 54rem; object-fit: cover; }
-  .spread div { align-self: center; display: grid; gap: 1.2rem; padding: clamp(2rem, 6vw, 6.5rem); }
-  .spread p { font-size: 1.15rem; }
-  .spread:nth-of-type(even) img { order: 2; }
-  .spread:nth-of-type(even) div { justify-self: end; }
-  .spread .say { font: 600 clamp(1.3rem, 2vw, 1.7rem)/1.3 Grandstander, "Trebuchet MS", sans-serif; }
-  .dream { color: #f6eefc; }
-
-  /* ---------- Friends ---------- */
-  .band { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
-  .friends { background: var(--meadow); }
-  .head { display: grid; gap: .9rem; margin-bottom: 2.4rem; }
-  .cast { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 2rem; }
-  .pal { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.2rem; align-items: center; text-align: left; background: none; border: 0; padding: 0; border-radius: 4rem 1rem 1rem 4rem; }
-  .pal img { width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--meadow); transition: box-shadow .2s; }
-  .pal:hover img { box-shadow: 0 0 0 4px var(--meadow), 0 0 0 7px var(--line); }
-  .pal[aria-pressed="true"] img { box-shadow: 0 0 0 4px var(--meadow), 0 0 0 10px var(--accent); }
-  .pal strong { display: block; font: 800 1.45rem/1.2 Grandstander, "Trebuchet MS", sans-serif; }
-  .pal span span { display: block; line-height: 1.45; }
-  .pal .pick { color: var(--accent); font-weight: 700; visibility: hidden; }
-  .pal[aria-pressed="true"] .pick { visibility: visible; }
-
-  /* ---------- Apple game ---------- */
-  .guide { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.8rem; }
-  .guide img { width: 6.5rem; height: 6.5rem; border-radius: 50%; flex: none; }
-  .guide p { background: var(--panel); padding: 1rem 1.4rem; border-radius: 1.4rem 1.4rem 1.4rem .2rem; font-size: 1.15rem; }
-  .apples { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .5rem; margin-bottom: 1.8rem; }
-  .apple { position: relative; border: 0; background: none; padding: 0; border-radius: 1rem; transition: transform .15s; }
-  .apple svg { display: block; width: 100%; }
-  .apple b { position: absolute; inset: 24% 0 0; display: grid; place-items: center; color: #fff; font: 800 clamp(1.2rem, 2.4vw, 2rem)/1 Grandstander, "Trebuchet MS", sans-serif; }
-  .apple:not(:disabled):hover { transform: translateY(-6px); }
-  .apple:disabled { opacity: .3; cursor: default; }
-  .apple.found { opacity: 1; transform: scale(1.12); }
-
-  /* ---------- Ending ---------- */
-  .end { background: var(--beach); }
-  .end .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .end img { border-radius: 2rem; }
-  .end div div { display: grid; gap: 1.2rem; justify-items: start; }
-  footer { background: var(--beach); padding-bottom: 2.5rem; }
-
-  /* ---------- Preferences ---------- */
-  dialog {
-    margin: 0 0 0 auto; width: min(27rem, 100vw); height: 100dvh; max-width: none; max-height: none; border: 0;
-    padding: 1.6rem clamp(1rem, 5vw, 1.8rem) 2rem; background: var(--panel); color: var(--ink); overflow-y: auto;
-  }
-  dialog::backdrop { background: rgb(8 24 34 / .55); }
-  dialog h2 { font-size: 1.8rem; }
-  .prefs { display: grid; gap: 1.5rem; margin-top: 1.4rem; }
-  fieldset { border: 0; padding: 0; margin: 0; }
-  legend, .prefs > label { font-weight: 700; padding: 0; margin-bottom: .5rem; display: block; }
-  .prefs input[type="text"] { display: block; width: 100%; min-height: 48px; padding: .5rem .9rem; margin-top: .5rem; font-size: max(16px, 1rem); font-weight: 400; border: 2px solid var(--line); border-radius: .8rem; background: var(--panel); }
-  .choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-  .choice label { position: relative; display: grid; place-items: center; text-align: center; min-height: 48px; padding: .4rem; border-radius: .8rem; box-shadow: inset 0 0 0 2px var(--line); cursor: pointer; line-height: 1.25; }
-  .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .choice label:has(:checked) { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 700; }
-  .choice label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .choice img { width: 3.6rem; height: 3.6rem; border-radius: 50%; margin-bottom: .3rem; }
-  .note { font-size: .9375rem; }
-
-  /* ---------- Calm movement ---------- */
-  :root[data-motion="off"] { scroll-behavior: auto; }
-  :root[data-motion="off"] *, :root[data-motion="off"] *::before { animation: none !important; transition: none !important; }
-
-  /* ---------- Smaller screens ---------- */
-  @media (max-width: 960px) { .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pal { grid-template-columns: 6rem minmax(0, 1fr); } .pal img { width: 6rem; height: 6rem; } }
-  @media (max-width: 760px) {
-    .bar nav { display: none; }
-    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .hero-pic { order: -1; height: 46vh; min-height: 17rem; border-bottom-left-radius: 0; border-bottom-right-radius: 50% 22%; }
-    .hero-text { padding: 1.8rem 1.25rem 2.8rem; }
-    .spread, .end .wrap { grid-template-columns: minmax(0, 1fr); }
-    .spread:nth-of-type(even) img { order: 0; }
-    .spread:nth-of-type(even) div { justify-self: start; }
-    .spread div { padding: 2rem 1.25rem 3rem; }
-    .apples { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  }
-  @media (max-width: 560px) { .cast { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } .guide { align-items: flex-start; } .guide img { width: 4.5rem; height: 4.5rem; } }
-</style>
-<script>
-  // Apply saved preferences before the page is drawn, so it never flashes the wrong colours.
-  const DEFAULTS = {
-    name: "", theme: "auto", size: "1", friend: "panda",
-    motion: matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"
-  };
-  let prefs = { ...DEFAULTS };
-  try { prefs = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("croc-prefs")) }; } catch { /* storage blocked: use defaults */ }
-  const deviceDark = matchMedia("(prefers-color-scheme: dark)");
-
-  function paint() {
-    const root = document.documentElement;
-    root.dataset.theme = prefs.theme === "auto" ? (deviceDark.matches ? "night" : "day") : prefs.theme;
-    root.dataset.friend = prefs.friend;
-    root.dataset.motion = prefs.motion;
-    root.style.setProperty("--size", prefs.size);
-  }
-  paint();
-  deviceDark.addEventListener("change", paint);
-</script>
+<link rel="stylesheet" href="css/story.css">
+<script src="js/prefs.js"></script>
 </head>
 <body>
+<a class="btn skip" href="#top">Skip to the story</a>
 
 <header class="bar">
   <div class="wrap">
@@ -210,20 +29,21 @@
     <nav aria-label="Page sections">
       <a href="#story">Story</a>
       <a href="#friends">Friends</a>
-      <a href="#game">Apple game</a>
+      <a href="#game">Game</a>
+      <a href="#quiz">Quiz</a>
     </nav>
     <button class="btn quiet" id="openPrefs" type="button">Preferences</button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
+<main id="top" tabindex="-1">
+  <section class="hero" data-page>
     <div class="hero-text">
       <h1>Nobody sat with Croc</h1>
       <p><span id="forReader"></span>There is a valley where the river runs blue and the apples grow as big as your head. Everyone there had a friend, except one.</p>
       <div class="actions">
-        <a class="btn" href="#story">Read the story</a>
-        <a class="btn quiet" href="#friends">Choose a friend</a>
+        <button class="btn" type="button" data-book="read">Open the book</button>
+        <button class="btn quiet" type="button" data-book="listen">Read it to me</button>
       </div>
     </div>
     <div class="hero-pic">
@@ -234,7 +54,7 @@
   </section>
 
   <div id="story">
-    <section class="spread" style="--bg: var(--meadow)">
+    <section data-page class="spread" style="--bg: var(--meadow)">
       <img src="story-images/hello.webp" width="1024" height="1024" loading="lazy" alt="A panda standing in the river, gently holding a small crocodile's snout">
       <div>
         <h2>Panda says hello</h2>
@@ -244,7 +64,7 @@
       </div>
     </section>
 
-    <section class="spread" style="--bg: var(--laugh)">
+    <section data-page class="spread" style="--bg: var(--laugh)">
       <img src="story-images/laugh.webp" width="1024" height="1024" loading="lazy" alt="The panda laughing in the river beside the crocodile while an orange kitten watches from the bank">
       <div>
         <h2>Croc tells a joke</h2>
@@ -254,7 +74,7 @@
       </div>
     </section>
 
-    <section class="spread" style="--bg: var(--rain)">
+    <section data-page class="spread" style="--bg: var(--rain)">
       <img src="story-images/rain.webp" width="1024" height="1024" loading="lazy" alt="An elephant, a tiger cub and a young rhino playing in the rain under strawberry trees">
       <div>
         <h2>The rain brings three more</h2>
@@ -264,7 +84,7 @@
       </div>
     </section>
 
-    <section class="spread dream" style="--bg: var(--dream)">
+    <section data-page class="spread dream" style="--bg: var(--dream)">
       <img src="story-images/dream.webp" width="1024" height="1024" loading="lazy" alt="At dusk, a masked hero in a dark suit rides a giant crocodile rising out of a swamp">
       <div>
         <h2>Croc has a big dream</h2>
@@ -274,7 +94,7 @@
       </div>
     </section>
 
-    <section class="spread" style="--bg: var(--beach)">
+    <section data-page class="spread" style="--bg: var(--beach)">
       <img src="story-images/beach.webp" width="1024" height="1024" loading="lazy" alt="Elephant, kitten, crocodile, tiger and rhino playing on a beach, with a sailing ship and dolphins behind them">
       <div>
         <h2>Everybody sits with Croc</h2>
@@ -285,20 +105,20 @@
     </section>
   </div>
 
-  <section class="band friends" id="friends">
+  <section class="band friends" id="friends" aria-labelledby="friendsHead">
     <div class="wrap">
       <div class="head">
-        <h2>Who would you sit with?</h2>
+        <h2 id="friendsHead">Who would you sit with?</h2>
         <p>Pick a friend. They will change the colour of the page and help you in the apple game.</p>
       </div>
       <div class="cast" id="cast"></div>
     </div>
   </section>
 
-  <section class="band" id="game">
+  <section class="band" id="game" aria-labelledby="gameHead">
     <div class="wrap">
       <div class="head">
-        <h2>Which apple has the pip?</h2>
+        <h2 id="gameHead">Which apple has the pip?</h2>
         <p>One of these ten apples is hiding the pip from Croc’s teeth. Pick one, and listen for a hint.</p>
       </div>
       <div class="guide">
@@ -310,7 +130,30 @@
     </div>
   </section>
 
-  <section class="band end">
+  <section class="band quiz" id="quiz" aria-labelledby="quizHead">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="quizHead">What do you remember?</h2>
+        <p>Five questions about the story. You can try as many times as you like.</p>
+      </div>
+      <h3 id="quizTitle" tabindex="-1"></h3>
+      <div class="answers" id="answers" role="group" aria-labelledby="quizTitle"></div>
+      <p id="quizSay" role="status"></p>
+      <button class="btn" id="quizNext" type="button" hidden>Next question</button>
+    </div>
+  </section>
+
+  <section class="band" id="stickers" aria-labelledby="stickerHead">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="stickerHead">Your stickers</h2>
+        <p id="stickerCount"></p>
+      </div>
+      <ul class="stickers" id="stickerList"></ul>
+    </div>
+  </section>
+
+  <section class="band end" data-page>
     <div class="wrap">
       <img src="story-images/river.webp" width="1024" height="1024" loading="lazy" alt="A lifelike panda cub resting a paw on a small crocodile at the edge of a river">
       <div><div>
@@ -318,13 +161,29 @@
         <p>If you walk far enough up the river, and you are quiet, you might see the two of them there.</p>
         <p>And if you ever meet somebody that nobody sits with, you already know how the story starts.</p>
         <p class="say" id="theEnd">The end.</p>
-        <a class="btn" href="#top">Read it again</a>
+        <div class="actions"><button class="btn" type="button" data-book="read">Read it again</button><button class="btn quiet" id="share" type="button">Share the story</button></div>
       </div></div>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap"><p class="note">Made with HTML, CSS and JavaScript.</p></div></footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="reader" aria-label="Story book">
+  <div class="book-top">
+    <p id="bookCount" role="status"></p>
+    <button class="btn" id="bookListen" type="button">Read to me</button>
+    <button class="btn quiet" id="bookClose" type="button">Close</button>
+  </div>
+  <div class="page" id="bookPage"></div>
+  <div class="book-bottom">
+    <div class="track" aria-hidden="true"><i id="bookBar"></i></div>
+    <button class="btn quiet" id="bookBack" type="button">Back</button>
+    <button class="btn" id="bookNext" type="button">Next page</button>
+  </div>
+</dialog>
 
 <dialog id="prefs" aria-labelledby="prefsTitle">
   <h2 id="prefsTitle">Preferences</h2>
@@ -346,6 +205,25 @@
         <label><input type="radio" name="size" value="1.3">Largest</label>
       </div>
     </fieldset>
+    <fieldset><legend>Letter spacing</legend>
+      <div class="choice">
+        <label><input type="radio" name="space" value="normal">Normal</label>
+        <label><input type="radio" name="space" value="wide">Wide</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Contrast</legend>
+      <div class="choice">
+        <label><input type="radio" name="contrast" value="normal">Normal</label>
+        <label><input type="radio" name="contrast" value="high">High</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Reading voice</legend>
+      <div class="choice">
+        <label><input type="radio" name="speed" value="0.75">Slow</label>
+        <label><input type="radio" name="speed" value="1">Normal</label>
+        <label><input type="radio" name="speed" value="1.25">Fast</label>
+      </div>
+    </fieldset>
     <fieldset><legend>Favourite friend</legend><div class="choice" id="friendChoice"></div></fieldset>
     <fieldset><legend>Movement</legend>
       <div class="choice">
@@ -361,94 +239,6 @@
   </form>
 </dialog>
 
-<script>
-{
-  const $ = id => document.getElementById(id);
-  const FRIENDS = {
-    panda:    { name: "Panda",    about: "Looks closer when others look away." },
-    croc:     { name: "Croc",     about: "Many teeth. One joke." },
-    kitten:   { name: "Kitten",   about: "Has to know what is so funny." },
-    elephant: { name: "Elephant", about: "Can turn any puddle into a fountain." },
-    tiger:    { name: "Tiger",    about: "Brave, about one nose at a time." },
-    rhino:    { name: "Rhino",    about: "Always the last to leave the rain." }
-  };
-  if (!FRIENDS[prefs.friend]) prefs.friend = "panda";
-  const form = $("prefsForm");
-
-  // Build the friend cards and the matching choices in the preferences panel.
-  $("cast").innerHTML = Object.entries(FRIENDS).map(([id, f]) => `
-    <button class="pal" type="button" data-friend="${id}">
-      <img src="story-images/friend-${id}.webp" width="320" height="320" loading="lazy" alt="">
-      <span><strong>${f.name}</strong><span>${f.about}</span><span class="pick">Your friend</span></span>
-    </button>`).join("");
-  $("friendChoice").innerHTML = Object.entries(FRIENDS).map(([id, f]) => `
-    <label><input type="radio" name="friend" value="${id}"><span><img src="story-images/friend-${id}.webp" width="320" height="320" alt="">${f.name}</span></label>`).join("");
-
-  // ----- Preferences -----
-  function show() {
-    paint();
-    for (const key of ["name", "theme", "size", "friend", "motion"]) form.elements[key].value = prefs[key];
-    const reader = prefs.name.trim();
-    $("forReader").textContent = reader ? `This one is for you, ${reader}. ` : "";
-    $("theEnd").textContent = reader ? `The end. Goodnight, ${reader}.` : "The end.";
-    document.querySelectorAll(".pal").forEach(b => b.setAttribute("aria-pressed", b.dataset.friend === prefs.friend));
-    $("guidePic").src = `story-images/friend-${prefs.friend}.webp`;
-  }
-  function save(changes) {
-    prefs = { ...prefs, ...changes };
-    try { localStorage.setItem("croc-prefs", JSON.stringify(prefs)); } catch { /* still works for this visit */ }
-    show();
-  }
-  form.addEventListener("input", e => save({ [e.target.name]: e.target.value }));
-  $("cast").addEventListener("click", e => {
-    const card = e.target.closest(".pal");
-    if (card) save({ friend: card.dataset.friend });
-  });
-  $("openPrefs").addEventListener("click", () => $("prefs").showModal());
-  $("reset").addEventListener("click", () => save(DEFAULTS));
-  $("prefs").addEventListener("click", e => { if (e.target === $("prefs")) $("prefs").close(); });
-
-  // ----- Apple game: the guessing game from game.html, with apples -----
-  let secret, tries;
-  const say = text => { $("hint").textContent = text; };
-  function newGame() {
-    secret = Math.floor(Math.random() * 10) + 1;
-    tries = 0;
-    $("apples").innerHTML = Array.from({ length: 10 }, (_, i) => `
-      <button class="apple" type="button" data-n="${i + 1}" aria-label="Apple ${i + 1}">
-        <svg viewBox="0 0 100 110" aria-hidden="true">
-          <path d="M50 32C36 20 8 24 8 58c0 28 20 48 32 48 5 0 7-2 10-2s5 2 10 2c12 0 32-20 32-48 0-34-28-38-42-26z" fill="#c4262e"/>
-          <path d="M76 30c10 28-4 62-36 75 5 1 7-1 10-1s5 2 10 2c12 0 32-20 32-48 0-16-7-25-16-28z" fill="#961a24"/>
-          <path d="M20 54c0-10 5-17 13-18" fill="none" stroke="#ff9a8c" stroke-width="6" stroke-linecap="round"/>
-          <path d="M50 34c0-12 2-20 8-28" fill="none" stroke="#6b4423" stroke-width="6" stroke-linecap="round"/>
-          <path d="M56 20c8-14 24-14 32-10-4 12-18 18-32 10z" fill="#5a9a2f"/>
-        </svg><b>${i + 1}</b>
-      </button>`).join("");
-    say("I think I saw it roll under one of these. Where shall we look first?");
-  }
-  $("apples").addEventListener("click", e => {
-    const apple = e.target.closest(".apple");
-    if (!apple || apple.disabled) return;
-    const n = Number(apple.dataset.n);
-    const all = [...document.querySelectorAll(".apple")];
-    tries++;
-    if (n === secret) {
-      all.forEach(a => { a.disabled = true; });
-      apple.classList.add("found");
-      say(tries === 1 ? "First try! How did you know?" : `You found it in ${tries} tries!`);
-      $("again").focus({ preventScroll: true });
-      return;
-    }
-    const low = n < secret;
-    all.forEach(a => { if (low ? a.dataset.n <= n : a.dataset.n >= n) a.disabled = true; });
-    say(low ? `Not ${n}. Try a bigger number.` : `Not ${n}. Try a smaller number.`);
-    all.find(a => !a.disabled).focus({ preventScroll: true });
-  });
-  $("again").addEventListener("click", newGame);
-
-  show();
-  newGame();
-}
-</script>
+<script src="js/story.js"></script>
 </body>
 </html>
